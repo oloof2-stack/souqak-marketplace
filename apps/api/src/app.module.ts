@@ -1,3 +1,4 @@
+import { assertLocalEnvironment } from './common/local-environment';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AdminModule } from './admin/admin.module';
@@ -21,6 +22,11 @@ import { WalletModule } from './wallet/wallet.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
+      validate: (config) => {
+        if (process.env.NODE_ENV === 'test') assertLocalEnvironment(config);
+        return config;
+      },
     }),
     DatabaseModule,
     AuthModule,

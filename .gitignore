@@ -11,3 +11,9 @@
 **/*.key
 **/*.p12
 **/*.pfx
+
+/test-results.json
+
+**/*.log
+/test-reports/
+**/.next-test/

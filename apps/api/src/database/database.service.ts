@@ -28,8 +28,7 @@ export class DatabaseService implements OnModuleDestroy {
       }
 
       const isLocal =
-        databaseUrl.includes('localhost') ||
-        databaseUrl.includes('127.0.0.1');
+        ['localhost', '127.0.0.1'].includes(new URL(databaseUrl).hostname);
 
       this.client = postgres(databaseUrl, {
         ssl: isLocal ? false : 'require',

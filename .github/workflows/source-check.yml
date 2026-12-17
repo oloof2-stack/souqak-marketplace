@@ -1,0 +1,24 @@
+name: Source and build checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: apps/api
+      - run: npm ci
+        working-directory: apps/storefront
+      - run: node scripts/check-source.cjs
+        env:
+          NODE_PATH: ${{ github.workspace }}/apps/api/node_modules
+      - run: npm run build
+        working-directory: apps/api
+      - run: npm run build
+        working-directory: apps/storefront
+      - run: for f in apps/api/test/*.mjs; do node --check "$f"; done

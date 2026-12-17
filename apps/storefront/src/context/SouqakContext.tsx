@@ -162,8 +162,8 @@ interface SouqakContextValue {
 
 const SouqakContext = createContext<SouqakContextValue | null>(null);
 
-const TOKEN_STORAGE_KEY = 'souqak_access_token';
-const CART_STORAGE_KEY = 'souqak_live_cart_v1';
+const TOKEN_STORAGE_KEY = process.env.NEXT_PUBLIC_SOUQAK_MODE === 'test' ? 'souqak_test_access_token' : 'souqak_access_token';
+const CART_STORAGE_KEY = process.env.NEXT_PUBLIC_SOUQAK_MODE === 'test' ? 'souqak_test_cart_v1' : 'souqak_live_cart_v1';
 
 export function SouqakProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);

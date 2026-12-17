@@ -19,6 +19,11 @@ import type {
   WalletTransaction,
 } from './types';
 
+if (process.env.NEXT_PUBLIC_SOUQAK_MODE === 'test' &&
+    !/^http:\/\/(localhost|127\.0\.0\.1):3002\/?$/.test(process.env.NEXT_PUBLIC_API_URL ?? '')) {
+  throw new Error('SECURITY: test storefront requires local API');
+}
+
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') ||
   'http://localhost:3001';

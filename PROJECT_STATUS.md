@@ -29,3 +29,7 @@ Based on user-tested v0.1.0 with its dependency lockfiles. Adds partial Arabic/E
 
 ## v0.3.0 phase 1 candidate
 Adds durable per-customer order request keys and response replay, including zero-value orders, plus in-page retry key and quantity bounds. Requires migration 007. No live DB or full build verified. See INSTALL-v0.3.0.md.
+
+
+## Local testing update candidate
+Native HTTP and PostgreSQL tests replace Jest as the default e2e command. New local fixture and finance tests are unverified until run on Windows with Supabase. Source checks passed (76 files, 8 isolated assertions). No cloud deployment or branch protection changes. See README-AR.md.
