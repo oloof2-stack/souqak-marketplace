@@ -1,0 +1,358 @@
+import type {
+  AuditLog,
+  Category,
+  Coupon,
+  NotificationItem,
+  OrderDetail,
+  Product,
+  RewardSummary,
+  Seller,
+  UserProfile,
+  Wallet,
+  WalletTransaction,
+} from './types';
+
+export const DEMO_USER_ID = '00000000-0000-4000-8000-000000000001';
+
+export const DEMO_CATEGORIES: Category[] = [
+  {
+    id: 'cat-electronics',
+    name_ar: 'الإلكترونيات',
+    name_en: 'Electronics',
+    slug: 'electronics',
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'cat-perfumes',
+    name_ar: 'العطور والعود',
+    name_en: 'Perfumes & Oud',
+    slug: 'perfumes',
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'cat-coffee',
+    name_ar: 'القهوة والمنزل',
+    name_en: 'Coffee & Home',
+    slug: 'coffee-home',
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'cat-fashion',
+    name_ar: 'الأزياء والساعات',
+    name_en: 'Fashion & Watches',
+    slug: 'fashion-watches',
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+];
+
+export const DEMO_SELLERS: Seller[] = [
+  {
+    id: 'sel-tech',
+    user_id: DEMO_USER_ID,
+    store_name: 'متجر التقنية الحديثة',
+    status: 'active',
+    created_at: new Date().toISOString(),
+    full_name: 'أحمد العتيبي',
+  },
+  {
+    id: 'sel-oud',
+    user_id: '00000000-0000-4000-8000-000000000002',
+    store_name: 'دار الأصالة للعطور',
+    status: 'active',
+    created_at: new Date().toISOString(),
+    full_name: 'سارة القحطاني',
+  },
+  {
+    id: 'sel-coffee',
+    user_id: '00000000-0000-4000-8000-000000000003',
+    store_name: 'ركن القهوة المختصة',
+    status: 'pending',
+    created_at: new Date().toISOString(),
+    full_name: 'خالد الدوسري',
+  },
+];
+
+export const DEMO_PRODUCTS: Product[] = [
+  {
+    id: 'prod-1',
+    seller_id: 'sel-tech',
+    category_id: 'cat-electronics',
+    name_ar: 'سماعات محيطية احترافية لاسلكية',
+    name_en: 'Wireless Studio ANC Headphones',
+    description:
+      'سماعات رأس لاسلكية بعزل ضوضاء نشط، بطارية تدوم 40 ساعة، وشحن سريع USB-C مع صوت نقي وعالي الدقة.',
+    price: 349,
+    currency: 'SAR',
+    stock: 18,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 100000).toISOString(),
+    category_name_ar: 'الإلكترونيات',
+    category_slug: 'electronics',
+    seller_store_name: 'متجر التقنية الحديثة',
+  },
+  {
+    id: 'prod-2',
+    seller_id: 'sel-oud',
+    category_id: 'cat-perfumes',
+    name_ar: 'دهن عود كمبودي معتق فاخر',
+    name_en: 'Aged Cambodian Oud Oil',
+    description:
+      'ربع تولة من دهن العود الكمبودي المعتق برائحة فاخرة وثبات يدوم طوال اليوم، مناسب للإهداء والمناسبات.',
+    price: 520,
+    currency: 'SAR',
+    stock: 9,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 200000).toISOString(),
+    category_name_ar: 'العطور والعود',
+    category_slug: 'perfumes',
+    seller_store_name: 'دار الأصالة للعطور',
+  },
+  {
+    id: 'prod-3',
+    seller_id: 'sel-tech',
+    category_id: 'cat-coffee',
+    name_ar: 'ماكينة تحضير قهوة مختصة بضغط 15 بار',
+    name_en: 'Specialty Espresso Machine 15-Bar',
+    description:
+      'آلة إسبرسو احترافية بتحكم حراري دقيق وعصا تبخير ستانلس ستيل لتحضير اللاتيه والكابتشينو في المنزل.',
+    price: 1290,
+    currency: 'SAR',
+    stock: 5,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 300000).toISOString(),
+    category_name_ar: 'القهوة والمنزل',
+    category_slug: 'coffee-home',
+    seller_store_name: 'متجر التقنية الحديثة',
+  },
+  {
+    id: 'prod-4',
+    seller_id: 'sel-tech',
+    category_id: 'cat-fashion',
+    name_ar: 'ساعة رياضية ذكية GPS مقاومة للماء',
+    name_en: 'Smart Sport GPS Watch',
+    description:
+      'شاشة AMOLED ساطعة، قياس نبضات القلب والأكسجين، وتتبع دقيق للتمارين مع بطارية تدوم 14 يوماً.',
+    price: 699,
+    currency: 'SAR',
+    stock: 3,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 400000).toISOString(),
+    category_name_ar: 'الأزياء والساعات',
+    category_slug: 'fashion-watches',
+    seller_store_name: 'متجر التقنية الحديثة',
+  },
+  {
+    id: 'prod-5',
+    seller_id: 'sel-oud',
+    category_id: 'cat-perfumes',
+    name_ar: 'مبخرة إلكترونية محمولة فاخرة',
+    name_en: 'Portable Smart Incense Burner',
+    description:
+      'مبخرة ذكية قابلة للشحن بتصميم أنيق وآمن للاستخدام في المنزل والسيارة مع حافظة جلدية.',
+    price: 185,
+    currency: 'SAR',
+    stock: 24,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 500000).toISOString(),
+    category_name_ar: 'العطور والعود',
+    category_slug: 'perfumes',
+    seller_store_name: 'دار الأصالة للعطور',
+  },
+  {
+    id: 'prod-6',
+    seller_id: 'sel-tech',
+    category_id: 'cat-electronics',
+    name_ar: 'لوحة مفاتيح ميكانيكية لاسلكية عربية',
+    name_en: 'Arabic Mechanical Wireless Keyboard',
+    description:
+      'لوحة مفاتيح مدمجة بإضاءة خلفية دافئة ودعم للاتصال بـ 3 أجهزة عبر البلوتوث بحروف عربية وإنجليزية.',
+    price: 279,
+    currency: 'SAR',
+    stock: 14,
+    image_url: null,
+    is_active: true,
+    created_at: new Date(Date.now() - 600000).toISOString(),
+    category_name_ar: 'الإلكترونيات',
+    category_slug: 'electronics',
+    seller_store_name: 'متجر التقنية الحديثة',
+  },
+];
+
+export const DEMO_COUPONS: Coupon[] = [
+  {
+    id: 'cpn-1',
+    code: 'SOUQAK10',
+    discount_type: 'percentage',
+    discount_value: '10',
+    min_order_amount: '100',
+    max_discount: '150',
+    usage_limit: 500,
+    used_count: 14,
+    starts_at: new Date(Date.now() - 86400000).toISOString(),
+    expires_at: null,
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+  {
+    id: 'cpn-2',
+    code: 'WELCOME25',
+    discount_type: 'fixed',
+    discount_value: '25',
+    min_order_amount: '150',
+    max_discount: null,
+    usage_limit: 200,
+    used_count: 7,
+    starts_at: new Date(Date.now() - 86400000).toISOString(),
+    expires_at: null,
+    is_active: true,
+    created_at: new Date().toISOString(),
+  },
+];
+
+export const DEMO_PROFILE: UserProfile = {
+  id: DEMO_USER_ID,
+  email: 'owner@souqak.sa',
+  full_name: 'أحمد العتيبي',
+  phone: '0550123456',
+  roles: ['owner', 'admin'],
+  seller: {
+    id: 'sel-tech',
+    store_name: 'متجر التقنية الحديثة',
+    status: 'active',
+  },
+};
+
+export const DEMO_WALLET: Wallet = {
+  id: 'wal-1',
+  user_id: DEMO_USER_ID,
+  balance: '1450.00',
+  pending_balance: '0.00',
+  currency: 'SAR',
+  status: 'active',
+  created_at: new Date().toISOString(),
+  updated_at: new Date().toISOString(),
+};
+
+export const DEMO_WALLET_TXS: WalletTransaction[] = [
+  {
+    id: 'wtx-1',
+    wallet_id: 'wal-1',
+    order_id: null,
+    transaction_type: 'deposit',
+    direction: 'credit',
+    amount: '1500.00',
+    balance_before: '0.00',
+    balance_after: '1500.00',
+    reference_number: 'REF-9001',
+    idempotency_key: 'demo-dep-1',
+    description: 'شحن رصيد ترحيبي في محفظة سوقك',
+    created_at: new Date(Date.now() - 7200000).toISOString(),
+  },
+  {
+    id: 'wtx-2',
+    wallet_id: 'wal-1',
+    order_id: 'ord-1001',
+    transaction_type: 'purchase',
+    direction: 'debit',
+    amount: '50.00',
+    balance_before: '1500.00',
+    balance_after: '1450.00',
+    reference_number: 'REF-9002',
+    idempotency_key: 'demo-ord-1001',
+    description: 'دفع الطلب رقم #1001',
+    created_at: new Date(Date.now() - 3600000).toISOString(),
+  },
+];
+
+export const DEMO_REWARDS: RewardSummary = {
+  id: 'rew-1',
+  user_id: DEMO_USER_ID,
+  points: 320,
+  estimatedSarValue: 32,
+  conversionRate: '10 points = 1 SAR',
+  updated_at: new Date().toISOString(),
+};
+
+export const DEMO_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: 'not-1',
+    user_id: DEMO_USER_ID,
+    title: 'مرحباً بك في منصة سوقك',
+    message: 'جرّب كوبون SOUQAK10 للحصول على خصم 10% على طلبك.',
+    notification_type: 'general',
+    is_read: false,
+    created_at: new Date(Date.now() - 1800000).toISOString(),
+  },
+  {
+    id: 'not-2',
+    user_id: DEMO_USER_ID,
+    title: 'تم اعتماد متجرك كبائع',
+    message: 'يمكنك الآن إضافة المنتجات وإدارة المخزون من بوابة البائع.',
+    notification_type: 'seller',
+    is_read: true,
+    created_at: new Date(Date.now() - 86400000).toISOString(),
+  },
+];
+
+export const DEMO_ORDERS: OrderDetail[] = [
+  {
+    order: {
+      id: 'ord-1001',
+      order_number: '1001',
+      customer_id: DEMO_USER_ID,
+      status: 'paid',
+      total_amount: '349.00',
+      currency: 'SAR',
+      created_at: new Date(Date.now() - 3600000).toISOString(),
+      updated_at: new Date(Date.now() - 3600000).toISOString(),
+      customer_name: 'أحمد العتيبي',
+    },
+    items: [
+      {
+        id: 'oi-1',
+        order_id: 'ord-1001',
+        product_id: 'prod-1',
+        product_name: 'سماعات محيطية احترافية لاسلكية',
+        quantity: 1,
+        unit_price: '349.00',
+        total_price: '349.00',
+      },
+    ],
+    payments: [
+      {
+        id: 'pay-1',
+        order_id: 'ord-1001',
+        amount: '349.00',
+        currency: 'SAR',
+        payment_method: 'wallet',
+        provider: 'souqak_wallet',
+        provider_reference: 'wallet-ord-1001',
+        status: 'successful',
+        created_at: new Date(Date.now() - 3600000).toISOString(),
+        paid_at: new Date(Date.now() - 3600000).toISOString(),
+      },
+    ],
+    couponUsage: null,
+  },
+];
+
+export const DEMO_AUDIT_LOGS: AuditLog[] = [
+  {
+    id: 'aud-1',
+    actor_id: DEMO_USER_ID,
+    action: 'seller.status_updated',
+    entity_type: 'seller',
+    entity_id: 'sel-tech',
+    details: { status: 'active' },
+    created_at: new Date(Date.now() - 86400000).toISOString(),
+  },
+];
